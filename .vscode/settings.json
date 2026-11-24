@@ -1,0 +1,6 @@
+{
+  "python.defaultInterpreterPath": "C:\\Users\\yangm\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+  "python.terminal.activateEnvironment": false,
+  "debugpy.useDebugPy": true,
+  "python.debugjustMyCode": true
+}
