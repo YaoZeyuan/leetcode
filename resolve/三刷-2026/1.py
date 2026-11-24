@@ -1,21 +1,19 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-        # 初始化数字 -> index映射关系
-        numMap = {}
-        for index,num in enumerate(nums):
-            numMap[num] = index
-        # 开始检验目标数字是否存在
+        """
+        问题: 找到两个相加后等于target的元素，且每个元素只能用一次
+        
+        解决思路:
+        1. 直接map映射不可行。重复元素只会记一个index
+        2. 循环两次列表，检查相加是否等于目标值，相等则返回
+        """
         for currentIndex,detectNum in enumerate(nums):
-            targetNum = target - detectNum
-            if targetNum < 0:
-                # 不考虑负数情况
-                continue
-            hasTargetNum = not (numMap.get(targetNum) is None)
-            if not hasTargetNum:
-                # 没有目标数字就返回
-                continue
-            targetIndex = numMap.get(targetNum)
-            return [currentIndex, targetIndex]
+            for nextIndex,nextNum in enumerate(nums):
+                if currentIndex == nextIndex:
+                    # 相同元素，无需比较
+                    continue
+                if (detectNum + nextNum) == target:
+                    return [currentIndex, nextIndex]
         # 匹配失败
         return []
         
