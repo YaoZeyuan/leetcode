@@ -1,4 +1,5 @@
 class Solution:
+    @profile
     def threeSum(self, nums: list[int]) -> list[list[int]]:
         """
         思路:
@@ -16,9 +17,10 @@ class Solution:
         result_map: map(str, list[int,int, int]) = {}
         # 创建cache
         cache_level_1_start_pos = 0
-        while cache_level_1_start_pos < (len(nums) - 1):
+        nums_length = len(nums)
+        while cache_level_1_start_pos < (nums_length - 1):
             cache_level_2_start_pos = cache_level_1_start_pos + 1
-            while cache_level_2_start_pos < len(nums):
+            while cache_level_2_start_pos < nums_length:
                 sum_val = nums[cache_level_1_start_pos] + nums[cache_level_2_start_pos]
                 if sum_val in cache_map:
                     cache_map[sum_val].append([
@@ -63,6 +65,7 @@ class Solution:
                 for item in value_list:
                     if item["index"] == check_index:
                         is_legal = False
+                        break
                     else:
                         final_value_list.append(item['val'])
                 if is_legal:
