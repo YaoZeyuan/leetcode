@@ -7,10 +7,13 @@ class Solution:
         - 然后遍历一遍数组，看是否有匹配项
 
         需要注意，不能重复使用自己，所以要记录index
+
+        - 性能优化: 借助不重复的要求，对数组先进行排序
         """
         # 检查输入
         if len(nums) < 3:
             return []
+        nums.sort()
 
         cache_map: map(int, list[list[{index:int,val:int },{index:int,val:int}]]) = {}
         # 用于过滤结果。sort排序后，转成字符串存入
@@ -18,9 +21,16 @@ class Solution:
         # 创建cache
         cache_level_1_start_pos = 0
         nums_length = len(nums)
+        # 增加缓存，避免重复计算
+        buf_cache_set = set()
         while cache_level_1_start_pos < (nums_length - 1):
             cache_level_2_start_pos = cache_level_1_start_pos + 1
             while cache_level_2_start_pos < nums_length:
+                buf_cache_key = str(nums[cache_level_1_start_pos]) +'|' + str(nums[cache_level_2_start_pos])
+                if buf_cache_key in buf_cache_set:
+                    continue
+                # 相同值只使用一次，看看能否优化性能
+                buf_cache_set.add(buf_cache_key)
                 sum_val = nums[cache_level_1_start_pos] + nums[cache_level_2_start_pos]
                 if sum_val in cache_map:
                     cache_map[sum_val].append([
