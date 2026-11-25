@@ -1,4 +1,4 @@
-Definition for singly-linked list.
+# Definition for singly-linked list.
 class ListNode:
     def __init__(self, val=0, next=None):
         self.val = val
@@ -51,7 +51,7 @@ class Solution:
         return return_head_node
 
 
-    def add(self, l1: ListNode | None, l2: ListNode | None, inital_val: int = 0) -> ListNode, int:
+    def add(self, l1: ListNode | None, l2: ListNode | None, inital_val: int = 0) -> [ListNode, int]:
         l1_val = self.getVal(l1)
         l2_val = self.getVal(l2)
 
@@ -73,5 +73,5 @@ class Solution:
         return l1.val
 
 
-print(Solution.addTwoNumbers())
+print(Solution().addTwoNumbers(None, None))
 
