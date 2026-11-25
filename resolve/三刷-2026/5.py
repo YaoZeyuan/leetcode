@@ -9,17 +9,17 @@ class Solution:
         """    
         string_lenght = len(s)
         if string_lenght == 0:
-            return 0
+            return s
         if string_lenght == 1:
-            return 1
+            return s
         current_check_length = len(s)
         while current_check_length > 1:
             check_str_list = self.generateSubString(current_check_length, s)
             for check_str in check_str_list:
                 if(self.isPalindrome(check_str)):
-                    return current_check_length
+                    return check_str
             current_check_length -= 1
-        return 1
+        return s[0]
 
 
     def generateSubString(self, sub_str_len: int, s:str) -> list[str]:
@@ -27,7 +27,9 @@ class Solution:
         start_pos = 0
         end_pos = len(s) - sub_str_len
         while start_pos <= end_pos:
-            str_list.append(s[start_pos:(start_pos+sub_str_len)])
+            if s[start_pos] == s[start_pos+sub_str_len - 1 ]:
+                # 这里先自行过滤下，如果不匹配就没必要生成了
+                str_list.append(s[start_pos:(start_pos+sub_str_len)])
             start_pos += 1
         return str_list
 
