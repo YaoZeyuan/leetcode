@@ -19,6 +19,17 @@
       "console": "integratedTerminal",
       "cwd": "${workspaceFolder}",
       "noDebug": true
+    },
+    {
+      "name": "TS: 调试当前文件（免编译）",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "node",
+      "args": ["${relativeFile}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "sourceMaps": true,
+      "skipFiles": ["<node_internals>/**"]
     }
   ]
 }
