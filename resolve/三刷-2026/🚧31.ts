@@ -28,7 +28,7 @@ function nextPermutation(nums: number[]): void {
         }
     }
     if (iIndex === 0) {
-        if (nums[iIndex] > nums[iIndex + 1]) {
+        if (nums[iIndex] >= nums[iIndex + 1]) {
             // 整个序列都严格满足降序，已经到了最高，这时候直接反转就可以了
             nums.reverse()
             return
@@ -63,10 +63,11 @@ function nextPermutation(nums: number[]): void {
         }
         return
     }
+    
     mergeIntoNums(bufNums)
     return
 };
 
-let input = [1, 3, 2]
+let input = [2, 2, 1]
 nextPermutation(input)
 console.log(input)
