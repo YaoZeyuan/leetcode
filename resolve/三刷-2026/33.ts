@@ -8,7 +8,7 @@ function search(nums: number[], target: number): number {
     /**
      * 二分检索
      */
-    function midSearch(startIndex: number, endIndex: number, orderType: "asc" | "desc" = "desc") {
+    function midSearch(startIndex: number, endIndex: number, orderType: "asc" | "desc" = "asc") {
         if (endIndex - startIndex <= 3) {
             // 剩下3个, 直接检查
             let checkIndex = startIndex
@@ -70,7 +70,7 @@ function search(nums: number[], target: number): number {
         const middleIndex = Math.floor((startIndex + endIndex) / 2)
         const middleVal = nums[middleIndex]
 
-        if (startIndex < middleVal) {
+        if (nums[startIndex] < middleVal) {
             // 左侧是均匀的，检查右侧
             return findReversePlace(middleIndex, endIndex)
         } else {
