@@ -28,9 +28,11 @@ function nextPermutation(nums: number[]): void {
         }
     }
     if (iIndex === 0) {
-        // 整个序列都严格满足降序，已经到了最高，这时候直接反转就可以了
-        nums.reverse()
-        return
+        if (nums[iIndex] > nums[iIndex + 1]) {
+            // 整个序列都严格满足降序，已经到了最高，这时候直接反转就可以了
+            nums.reverse()
+            return
+        }
     }
     // 接下来找kIndex
     while (kIndex > iIndex) {
