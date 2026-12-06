@@ -17,19 +17,19 @@ function nextPermutation(nums: number[]): void {
     function isInOrder(startIndex: number, endIndex: number, orderType: "desc" | "asc" = "asc") {
         let checkIndex = startIndex
         let lastValue = nums[startIndex]
-        while (checkIndex < endIndex) {
+        while (checkIndex <= endIndex) {
             let checkValue = nums[checkIndex]
             // 每一项都要比前一项
             switch (orderType) {
                 case "asc":
-                    // 按从小到大顺序排列，则checkValue一定小于等于前一个值
-                    if (checkValue > lastValue) {
+                    // 按从小到大顺序排列，则checkValue一定大于等于前一个值
+                    if (checkValue < lastValue) {
                         return false
                     }
                     break;
                 case "desc":
-                    // 按从大到小顺序排列，则checkValue一定大于等于前一个值
-                    if (checkValue < lastValue) {
+                    // 按从大到小顺序排列，则checkValue一定小于等于前一个值
+                    if (checkValue > lastValue) {
                         return false
                     }
                     break;
@@ -52,16 +52,24 @@ function nextPermutation(nums: number[]): void {
         })
         // 找到比nextNum大一位的数字
         const nextFirstNumIndex = bufferNums.indexOf(nums[startIndex]) - 1
+        if (nextFirstNumIndex === -1) {
+            // 没有比nums[startIndex]更大的数字，直接返回
+            return bufferNums
+        }
+
         // 下一个首位数字
         const nextFirstNum = bufferNums[nextFirstNumIndex]
+        const nextNums = []
 
+        // 🕛 @todo 现在已经不会写快速排序了啊
         const nextNum = [nextFirstNum]
         for (let index = startIndex; index <= endIndex; index++) {
             if (index === nextFirstNumIndex) {
                 continue
             }
-            nextNum.push(bufferNums[index])
+            nextNums.unshift(bufferNums[index])
         }
+        nextNum.push(...nextNums)
         return nextNum
     }
 
@@ -109,6 +117,6 @@ function nextPermutation(nums: number[]): void {
     }
 };
 
-let input = [1, 2, 3]
+let input = [3, 1, 4, 2]
 nextPermutation(input)
 console.log(input)
