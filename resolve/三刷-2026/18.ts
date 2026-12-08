@@ -12,7 +12,10 @@ function fourSum(nums: number[], target: number): number[][] {
     function findResult(nextNumList: number[], remain: number, remainCount: number) {
         // 若只剩一个，则只需要检查是否有和remain相同的数字
         if (remainCount === 1) {
-            const result = [nextNumList.filter(item => item === remain)]
+            const result = []
+            for (const value of nextNumList.filter(item => item === remain)) {
+                result.push([value])
+            }
             return result
         }
         if (nextNumList.length < remainCount) {
