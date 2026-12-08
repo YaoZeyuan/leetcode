@@ -20,19 +20,30 @@ function permuteUnique(nums: number[]): number[][] {
             const nextList = generateList(remainNums, [...baseValueList])
             for (const item of nextList) {
                 const val = [...baseValueList, selectNum, ...item]
-                const key = getKey(val)
-                if (cacheSet.has(key)) {
-                    continue
-                } else {
-                    cacheSet.add(key)
-                }
+                // const key = getKey(val)
+                // if (cacheSet.has(key)) {
+                //     continue
+                // } else {
+                //     cacheSet.add(key)
+                // }
                 resultList.push(val)
             }
         }
         return resultList
     }
+    const rawResultList = generateList(nums, [])
+    const resultList = []
+    for (const item of rawResultList) {
+        const key = getKey(item)
+        if (cacheSet.has(key)) {
+            continue
+        } else {
+            cacheSet.add(key)
+        }
+        resultList.push(item)
+    }
 
-    return generateList(nums, [])
+    return resultList
 };
 
 console.log(permuteUnique([1, 2, 1]))
