@@ -30,10 +30,8 @@ function fourSum(nums: number[], target: number): number[][] {
             // 继续加速-增加结果缓存
             const checkKey = `${remain}_${nextNumList.join("-")}`
             if (remain2ResultCache.has(checkKey)) {
-                return remain2ResultCache.get(checkKey)
+                return remain2ResultCache.get(checkKey)!
             }
-
-
 
             // 先建立key-value表
             const cacheMap: Map<number, number> = new Map()
@@ -44,7 +42,7 @@ function fourSum(nums: number[], target: number): number[][] {
                     cacheMap.set(item, 1)
                 }
             }
-            let result = []
+            let result: Map<string, number[]> = new Map()
             // 然后只要检查是否有余下的值，就可以快速检测是否有匹配的
             for (const checkItem of nextNumList) {
                 const nextRemain = remain - checkItem
@@ -53,11 +51,11 @@ function fourSum(nums: number[], target: number): number[][] {
                         // 不能完成匹配
                         continue
                     } else {
-                        result.push([checkItem, nextRemain])
+                        result.set([checkItem, nextRemain].sort().join("-"), [checkItem, nextRemain])
                     }
                 } else {
                     if (cacheMap.get(nextRemain)! > 1) {
-                        result.push([checkItem, nextRemain])
+                        result.set([checkItem, nextRemain].sort().join("-"), [checkItem, nextRemain])
                     } else {
                         // 候选项不足，一定不能完成匹配
                         continue
@@ -66,8 +64,8 @@ function fourSum(nums: number[], target: number): number[][] {
             }
 
             // 继续加速-缓存数据
-            remain2ResultCache.set(checkKey, result)
-            return result
+            remain2ResultCache.set(checkKey, [...result.values()])
+            return [...result.values()]
         }
 
         let resultList: number[][] = []
@@ -92,7 +90,7 @@ function fourSum(nums: number[], target: number): number[][] {
     }
 
     // 对结果去重-nums要先排序一遍，方便检索
-    const checkResultList = findResult(nums.sort(), target, 4)
+    const checkResultList = findResult(nums.sort(((a, b) => a - b)), target, 4)
     for (const item of checkResultList) {
         const key = item.sort().join("-")
         resultMap.set(key, item)
