@@ -10,6 +10,10 @@ function fourSum(nums: number[], target: number): number[][] {
     const resultMap: Map<string, number[]> = new Map()
 
     function findResult(nextNumList: number[], remain: number, remainCount: number) {
+        if (nextNumList.length < remainCount) {
+            // 数量不足，不需要排查
+            return []
+        }
         // 若只剩一个，则只需要检查是否有和remain相同的数字
         if (remainCount === 1) {
             const result = []
@@ -18,9 +22,38 @@ function fourSum(nums: number[], target: number): number[][] {
             }
             return result
         }
-        if (nextNumList.length < remainCount) {
-            // 数量不足，不需要排查
-            return []
+        // 若只剩两个，则可以通过key-value加速
+        if (remainCount === 2) {
+            // 先建立key-value表
+            const cacheMap: Map<number, number> = new Map()
+            for (const item of nextNumList) {
+                if (cacheMap.has(item)) {
+                    cacheMap.set(item, cacheMap.get(item)! + 1)
+                } else {
+                    cacheMap.set(item, 1)
+                }
+            }
+            let result = []
+            // 然后只要检查是否有余下的值，就可以快速检测是否有匹配的
+            for (const checkItem of nextNumList) {
+                const nextRemain = remain - checkItem
+                if (checkItem !== nextRemain) {
+                    if (cacheMap.has(nextRemain) === false) {
+                        // 不能完成匹配
+                        continue
+                    } else {
+                        result.push([checkItem, nextRemain])
+                    }
+                } else {
+                    if (cacheMap.get(nextRemain)! > 1) {
+                        result.push([checkItem, nextRemain])
+                    } else {
+                        // 候选项不足，一定不能完成匹配
+                        continue
+                    }
+                }
+            }
+            return result
         }
 
         let resultList: number[][] = []
@@ -53,4 +86,7 @@ function fourSum(nums: number[], target: number): number[][] {
     return [...resultMap.values()]
 };
 
-console.log(fourSum([2, 2, 2, 2, 2], 8))
+// console.log(fourSum([-494, -487, -471, -470, -465, -462, -447, -445, -441, -432, -429, -422, -406, -398, -397, -364, -344, -333, -328, -307, -302, -293, -291, -279, -269, -269, -268, -254, -198, -181, -134, -127, -115, -112, -96, -94, -89, -58, -58, -58, -44, -2, -1, 43, 89, 92, 100, 101, 106, 106, 110, 116, 143, 156, 168, 173, 192, 231, 248, 256, 281, 316, 321, 327, 346, 352, 353, 355, 358, 365, 371, 410, 413, 414, 447, 473, 473, 475, 476, 481, 491, 498], 8511))
+
+// console.log(fourSum([1, 0, -1, 0, -2, 2], 0))
+console.log(fourSum([10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90], 200))
