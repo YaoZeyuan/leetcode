@@ -8,6 +8,9 @@ function fourSum(nums: number[], target: number): number[][] {
      * - 使用sort对结果排序，作为key进行去重
      */
     const resultMap: Map<string, number[]> = new Map()
+    // 当只剩余2个时，对计算结论进行缓存
+    // key为remain_排序后数组join形成的key => 计算结果
+    const remain2ResultCache: Map<string, number[][]> = new Map()
 
     function findResult(nextNumList: number[], remain: number, remainCount: number) {
         if (nextNumList.length < remainCount) {
@@ -24,6 +27,14 @@ function fourSum(nums: number[], target: number): number[][] {
         }
         // 若只剩两个，则可以通过key-value加速
         if (remainCount === 2) {
+            // 继续加速-增加结果缓存
+            const checkKey = `${remain}_${nextNumList.join("-")}`
+            if (remain2ResultCache.has(checkKey)) {
+                return remain2ResultCache.get(checkKey)
+            }
+
+
+
             // 先建立key-value表
             const cacheMap: Map<number, number> = new Map()
             for (const item of nextNumList) {
@@ -53,6 +64,9 @@ function fourSum(nums: number[], target: number): number[][] {
                     }
                 }
             }
+
+            // 继续加速-缓存数据
+            remain2ResultCache.set(checkKey, result)
             return result
         }
 
@@ -77,8 +91,8 @@ function fourSum(nums: number[], target: number): number[][] {
         return resultList
     }
 
-    // 对结果去重
-    const checkResultList = findResult(nums, target, 4)
+    // 对结果去重-nums要先排序一遍，方便检索
+    const checkResultList = findResult(nums.sort(), target, 4)
     for (const item of checkResultList) {
         const key = item.sort().join("-")
         resultMap.set(key, item)
