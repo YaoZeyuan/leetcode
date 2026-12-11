@@ -10,14 +10,21 @@ function combinationSum2(candidates: number[], target: number): number[][] {
     }
     function generateList(chooseList: number[], testValue: number): number[][] {
         let bufResultList: number[][] = []
-        for (let index = 0; index < chooseList.length; index++) {
-            let item = chooseList[index]
+        const minValue = Math.min(...chooseList)
+        // 主动过滤掉匹配值不存在的场景
+        if (testValue < minValue) {
+            return []
+        }
+        const realChooseList = chooseList.filter(item => item <= testValue)
+
+        for (let index = 0; index < realChooseList.length; index++) {
+            let item = realChooseList[index]
             if (testValue === item) {
                 // 直接相等，问题结束
                 bufResultList.push([item])
             } else {
                 // 如果不相等的话，检查剩余数字中是否有能组合到一起的
-                const nextChooseList = chooseList.filter((item, itemIndex) => {
+                const nextChooseList = realChooseList.filter((item, itemIndex) => {
                     return index !== itemIndex
                 })
                 const numsKey = getKey(nextChooseList)
