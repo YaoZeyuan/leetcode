@@ -8,7 +8,8 @@ function jump(nums: number[]): number {
     let step = 0;
     for (let currentIndex = 0; currentIndex < nums.length - 1; currentIndex += 1) {
         if (maxPos >= currentIndex) {
-            // 边界之内，慢慢向前走
+            // 边界之内，慢慢向前走, 更新maxPos值
+            // 但不需要更新end值----因为end一定是上一轮发现的最大maxPos
             maxPos = Math.max(maxPos, currentIndex + nums[currentIndex])
             if (currentIndex === end) {
                 // 抵达边界
