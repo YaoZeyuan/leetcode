@@ -1,9 +1,6 @@
 function combine(n: number, k: number): number[][] {
     /**
-     * 看起来是多叉树
-     * 
-     * k对应的是自由度
-     * 
+     * 递归解决。注意内部函数变量名不要和参数重名
      */
     let chooseList: number[] = []
     for (let i = 1; i <= n; i++) {
@@ -24,7 +21,7 @@ function combine(n: number, k: number): number[][] {
      */
     function generateList(optionList: number[], numCount: number) {
         let resultList: number[][] = []
-        if (numCount === 0 || numCount > generateList.length) {
+        if (numCount === 0 || numCount > optionList.length) {
             return []
         }
         // 1 和 长度相等都是没有自由度了
@@ -38,9 +35,10 @@ function combine(n: number, k: number): number[][] {
             return resultList
         }
         // 否则, 选择一个，然后将剩余值递归输出
-        for (let i = 0; i < (optionList.length - numCount); i++) {
+        for (let i = 0; i < (optionList.length - numCount + 1); i++) {
             const baseOption = optionList[i]
-            let subList = generateList(optionList.splice(i + 1), k - 1)
+            const nextOptionList = [...optionList].splice(i + 1)
+            let subList = generateList(nextOptionList, numCount - 1)
             for (let subItem of subList) {
                 resultList.push([baseOption, ...subItem])
             }
@@ -52,4 +50,4 @@ function combine(n: number, k: number): number[][] {
     return resultList
 };
 
-console.log(combine(4, 2))
+console.log(combine(4, 3))
